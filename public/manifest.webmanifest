@@ -1,0 +1,12 @@
+{
+    "name": "WANDA",
+    "short_name": "WANDA",
+    "description": "WANDA - Kişisel arkadaşlık ve sohbet deneyimi",
+    "lang": "tr-TR",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#100b10",
+    "theme_color": "#100b10"
+}

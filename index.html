@@ -1,0 +1,2765 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#100b10">
+    <!-- WANDA MOBİL UYGULAMA AYARLARI -->
+
+<link rel="manifest" href="/manifest.webmanifest">
+
+<meta name="application-name" content="WANDA">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WANDA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+
+
+    <title>WANDA ❤️</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #17131a;
+            color: white;
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        .screen {
+            min-height: 100vh;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ANA EKRAN */
+
+        #homeScreen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .home-content {
+            width: 100%;
+            max-width: 850px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 42px;
+            letter-spacing: 5px;
+            margin-bottom: 10px;
+            color: #e6b4ce;
+        }
+
+        .subtitle {
+            color: #c3b4c1;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .mode-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .mode-card {
+            background: #302431;
+            border: 1px solid #594456;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: left;
+        }
+
+        .mode-card:hover {
+            transform: translateY(-5px);
+            border-color: #d38cad;
+        }
+
+        .mode-image {
+            height: 270px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #493747, #754d68);
+            font-size: 90px;
+        }
+
+        .friend-image {
+            background: linear-gradient(135deg, #35455a, #667b98);
+        }
+
+        .lover-image {
+            background: linear-gradient(135deg, #623650, #ae6686);
+        }
+
+        .mode-info {
+            padding: 22px;
+        }
+
+        .mode-info h2 {
+            margin: 0 0 10px;
+        }
+
+        .mode-info p {
+            color: #d0c3d0;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* SOHBET EKRANI */
+
+        #chatScreen {
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 750px;
+            height: calc(100vh - 40px);
+            min-height: 450px;
+            background: #261e29;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            padding: 18px;
+            background: #392839;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .back-button {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 23px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #a65d7b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .header-info {
+            flex: 1;
+        }
+
+        .header-info h2 {
+            margin: 0 0 5px;
+            font-size: 18px;
+        }
+
+        .status {
+            color: #8de0a2;
+            font-size: 12px;
+        }
+
+        .mode-label {
+            color: #e7c0d5;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .message {
+            padding: 13px 16px;
+            max-width: 82%;
+            border-radius: 15px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .wanda {
+            background: #493747;
+            align-self: flex-start;
+        }
+
+        .user {
+            background: #8b536f;
+            align-self: flex-end;
+        }
+
+        .error {
+            background: #633434;
+            align-self: flex-start;
+        }
+
+        .input-area {
+            padding: 15px;
+            background: #392839;
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 14px;
+            border: none;
+            border-radius: 25px;
+            outline: none;
+            background: #f3eaf0;
+            color: #241b24;
+        }
+
+        .send-button {
+            border: none;
+            border-radius: 25px;
+            padding: 0 20px;
+            background: #b66b8a;
+            color: white;
+            cursor: pointer;
+        }
+
+        .send-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+/* ANILAR PANELİ */
+
+.memory-toggle {
+    background: #76516d;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 13px;
+    cursor: pointer;
+}
+
+.memory-panel {
+    background: #352a37;
+    padding: 15px;
+    max-height: 300px;
+    overflow-y: auto;
+    border-bottom: 1px solid #594456;
+}
+
+.memory-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.memory-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.memory-form input,
+.memory-form textarea {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    resize: vertical;
+}
+
+.memory-form button {
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    background: #a65d7b;
+    cursor: pointer;
+}
+
+.memory-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px;
+    margin-top: 10px;
+    background: #493747;
+    border-radius: 10px;
+}
+
+.memory-item p {
+    margin: 5px 0 0;
+    color: #e0d2df;
+    font-size: 13px;
+}
+
+.memory-delete {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    background: #a34755;
+    cursor: pointer;
+}
+
+/* İLİŞKİ DURUMU */
+
+.relationship-status {
+    padding: 12px 18px;
+    background: #352a37;
+    border-bottom: 1px solid #594456;
+    color: #efc6dc;
+    font-size: 13px;
+}
+
+.relationship-status strong {
+    color: #f4d8e7;
+}
+
+.stage-proposal {
+    margin: 12px;
+    padding: 16px;
+    background: #493747;
+    border: 1px solid #bd7898;
+    border-radius: 14px;
+}
+
+.stage-proposal p {
+    color: #f4e7ef;
+    line-height: 1.5;
+}
+
+.stage-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.stage-actions button {
+    border: none;
+    padding: 10px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    color: white;
+}
+
+.accept-stage {
+    background: #a65d7b;
+}
+
+.decline-stage {
+    background: #625363;
+}
+
+/* İLİŞKİ GELİŞİM EKRANI */
+
+
+.relationship-timeline {
+    background: #302431;
+    padding: 15px;
+    border-bottom: 1px solid #594456;
+    max-height: 220px;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.relationship-toggle {
+    margin: 8px 18px;
+    padding: 9px 13px;
+    border: none;
+    border-radius: 9px;
+    background: #493747;
+    color: #f0c9dd;
+    cursor: pointer;
+    text-align: left;
+    align-self: flex-start;
+}
+
+.messages {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+
+.relationship-timeline h3 {
+    margin: 0 0 8px;
+    color: #f0c9dd;
+}
+
+.relationship-progress {
+    color: #cbb8c9;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.relationship-stage {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 11px 0;
+    border-bottom: 1px solid #493747;
+}
+
+.stage-marker {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #514554;
+    color: #ddd;
+    font-weight: bold;
+}
+
+.relationship-stage.completed .stage-marker {
+    background: #527e68;
+    color: white;
+}
+
+.relationship-stage.active .stage-marker {
+    background: #b66b8a;
+    color: white;
+}
+
+.relationship-stage.active strong {
+    color: #f1bdd7;
+}
+
+.relationship-stage.upcoming {
+    opacity: 0.5;
+}
+
+.stage-details {
+    flex: 1;
+    font-size: 14px;
+}
+
+.stage-details small {
+    display: block;
+    margin-top: 4px;
+    color: #cbb8c9;
+}
+
+.relationship-history {
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid #594456;
+}
+
+.relationship-history h4 {
+    margin: 0 0 10px;
+    color: #e8c8d9;
+}
+
+.relationship-history p {
+    font-size: 12px;
+    color: #cbb8c9;
+    line-height: 1.5;
+}
+
+        @media (max-width: 550px) {
+            .mode-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .mode-image {
+                height: 190px;
+            }
+
+            .app {
+                height: calc(100vh - 20px);
+            }
+
+            #chatScreen {
+                padding: 10px;
+            }
+        }
+
+        .memory-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+  .memory-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.memory-tab-button {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #88888855;
+    border-radius: 10px;
+    cursor: pointer;
+    background: transparent;
+    color: inherit;
+    font-size: 13px;
+}
+
+.memory-tab-button.active {
+    background: #8b5cf6;
+    color: white;
+    border-color: #8b5cf6;
+}
+
+/* ==============================
+   WANDA - YENİ ANA EKRAN
+================================ */
+
+#homeScreen {
+    background:
+        radial-gradient(
+            ellipse at 15% 50%,
+            rgba(112, 25, 48, 0.30),
+            transparent 50%
+        ),
+        #100b10;
+
+    color: #fff;
+    min-height: 100vh;
+}
+
+.home-shell {
+    width: min(1150px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 28px 0 35px;
+}
+
+.home-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0 25px;
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+}
+
+.home-brand {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.home-brand span {
+    color: #c34b69;
+}
+
+.home-header-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #a89ba4;
+}
+
+.home-hero {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 65px;
+    align-items: center;
+    padding: 45px 0 15px;
+}
+
+.home-portrait-wrapper {
+    position: relative;
+    height: 570px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #29121e;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.4);
+}
+
+.home-portrait {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
+}
+
+.home-portrait-overlay {
+    position: absolute;
+    inset: 35% 0 0;
+    background: linear-gradient(
+        transparent,
+        rgba(12, 7, 12, 0.92)
+    );
+}
+
+.home-portrait-caption {
+    position: absolute;
+    bottom: 27px;
+    left: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.home-portrait-caption span {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.home-portrait-caption small {
+    color: #d1bdc8;
+    font-size: 13px;
+}
+
+.home-intro {
+    padding: 15px 0;
+}
+
+.home-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #d17a91;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.home-eyebrow span {
+    width: 25px;
+    height: 1px;
+    background: #d17a91;
+}
+
+.home-intro h1 {
+    font-size: clamp(40px, 5vw, 62px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin: 0 0 22px;
+}
+
+.home-intro h1 span {
+    color: #cf6b87;
+}
+
+.home-description {
+    color: #b9abb4;
+    line-height: 1.8;
+    font-size: 15px;
+    max-width: 450px;
+    margin-bottom: 36px;
+}
+
+.home-choice-title {
+    font-size: 13px;
+    color: #e5dbe1;
+    margin-bottom: 15px;
+}
+
+.home-mode-grid {
+    display: grid;
+    gap: 13px;
+}
+
+.home-mode-card {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-align: left;
+    padding: 19px;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.11);
+    border-radius: 13px;
+    background: rgba(255,255,255,0.035);
+    cursor: pointer;
+    transition: 0.25s ease;
+    font-family: inherit;
+}
+
+.home-mode-card:hover {
+    transform: translateY(-3px);
+    background: rgba(255,255,255,0.075);
+    border-color: #b75a77;
+}
+
+.home-mode-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(175, 67, 103, 0.17);
+    font-size: 22px;
+}
+
+.lover-choice .home-mode-icon {
+    color: #ef7796;
+}
+
+.home-mode-info {
+    flex: 1;
+}
+
+.home-mode-info h2 {
+    font-size: 17px;
+    margin: 0 0 6px;
+}
+
+.home-mode-info p {
+    font-size: 12px;
+    color: #b9abb4;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.home-mode-arrow {
+    font-size: 23px;
+    color: #d17a91;
+}
+
+.home-footer {
+    margin-top: 35px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: space-between;
+    color: #81717c;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+
+/* Mobil uyumluluk */
+
+@media (max-width: 750px) {
+
+    .home-shell {
+        width: min(100% - 30px, 500px);
+        padding-top: 18px;
+    }
+
+    .home-hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding-top: 28px;
+    }
+
+    .home-portrait-wrapper {
+        height: 380px;
+    }
+
+    .home-intro {
+        padding: 0 3px;
+    }
+
+    .home-intro h1 {
+        font-size: 43px;
+    }
+
+    .home-footer {
+        gap: 15px;
+        font-size: 8px;
+    }
+
+}
+
+/* ==============================
+   WANDA SOHBET EKRANI
+================================ */
+
+#chatScreen {
+    background: #100b10;
+    color: #ffffff;
+    min-height: 100vh;
+    padding: 22px;
+}
+
+.chat-screen-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    width: 100%;
+    max-width: 1450px;
+    min-height: calc(100vh - 44px);
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    background: #171017;
+    box-shadow: 0 20px 70px rgba(0,0,0,0.35);
+}
+
+
+/* SOL PROFİL */
+
+.chat-sidebar {
+    display: flex;
+    flex-direction: column;
+    padding: 24px 19px;
+    background: #1d111a;
+    border-right: 1px solid rgba(255,255,255,0.08);
+}
+
+.chat-back-button {
+    align-self: flex-start;
+    padding: 9px 12px;
+    color: #d5bdca;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.chat-back-button:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.chat-sidebar-profile {
+    margin-top: 42px;
+    text-align: center;
+}
+
+.chat-sidebar-photo {
+    width: 150px;
+    height: 185px;
+    object-fit: cover;
+    object-position: center 30%;
+    border-radius: 13px;
+    border: 2px solid #71334c;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+}
+
+.chat-sidebar-profile h2 {
+    margin: 18px 0 5px;
+    font-size: 24px;
+    letter-spacing: 5px;
+}
+
+.chat-sidebar-profile p {
+    margin: 0;
+    font-size: 12px;
+    color: #bba9b5;
+}
+
+.chat-sidebar-status {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    margin-top: 13px;
+    font-size: 11px;
+    color: #b8cbb9;
+}
+
+.chat-sidebar-status span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #69bd83;
+}
+
+.chat-sidebar-description {
+    margin-top: 45px;
+    padding: 17px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.035);
+}
+
+.chat-sidebar-description span {
+    color: #cf7893;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.chat-sidebar-description p {
+    color: #bbaeb7;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.chat-sidebar-footer {
+    margin-top: auto;
+    padding-top: 25px;
+    color: #c56d88;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+
+/* SOHBET ÜST BAŞLIĞI */
+
+.chat-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 650px;
+    padding: 0 25px 20px;
+}
+
+.chat-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    min-height: 92px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.chat-topbar-person {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.chat-topbar-photo {
+    width: 53px;
+    height: 53px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 30%;
+    border: 2px solid #a9506c;
+}
+
+.chat-topbar-info h1 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    letter-spacing: 4px;
+}
+
+.chat-topbar-status {
+    font-size: 10px;
+    color: #83bd91;
+}
+
+.chat-topbar-info .mode-label {
+    margin-top: 5px;
+    color: #ca8ba0;
+    font-size: 11px;
+}
+
+#chatScreen .memory-toggle {
+    padding: 10px 15px;
+    border: 1px solid #714054;
+    border-radius: 9px;
+    background: rgba(163, 61, 96, 0.15);
+    color: #f0cad7;
+    cursor: pointer;
+}
+
+#chatScreen .memory-toggle:hover {
+    background: rgba(163, 61, 96, 0.3);
+}
+
+
+/* MESAJ ALANI */
+
+.chat-conversation {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 420px;
+    min-width: 0;
+}
+
+#chatScreen .chat-messages {
+    flex: 1;
+    min-height: 350px;
+    max-height: none;
+    overflow-y: auto;
+    padding: 25px 12px;
+    background: transparent;
+}
+
+
+/* MESAJ GÖRÜNÜMÜ */
+
+#chatScreen .message {
+    max-width: min(78%, 600px);
+    padding: 12px 16px;
+    margin-bottom: 13px;
+    border-radius: 15px;
+    line-height: 1.65;
+    font-size: 14px;
+}
+
+#chatScreen .message.wanda {
+    background: #30212e;
+    color: #f3e6ed;
+    border: 1px solid rgba(205,118,151,0.13);
+    border-bottom-left-radius: 4px;
+}
+
+#chatScreen .message.user {
+    margin-left: auto;
+    background: #75364f;
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+}
+
+
+/* MESAJ GÖNDERME ALANI */
+
+#chatScreen .chat-input-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    margin-top: 10px;
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 13px;
+    background: #211721;
+}
+
+#chatScreen .chat-input-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 15px;
+    border: none;
+    outline: none;
+    border-radius: 9px;
+    background: #30232f;
+    color: white;
+}
+
+#chatScreen .chat-input-area input::placeholder {
+    color: #a999a6;
+}
+
+#chatScreen .chat-input-area .send-button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 9px;
+    background: #a64d6b;
+    color: white;
+    cursor: pointer;
+}
+
+#chatScreen .chat-input-area .send-button:hover {
+    background: #bd6280;
+}
+
+
+/* İLİŞKİ VE HAFIZA PANELLERİ */
+
+#chatScreen .relationship-status,
+#chatScreen .relationship-toggle,
+#chatScreen .relationship-timeline,
+#chatScreen .memory-panel {
+    margin-top: 12px;
+}
+
+#chatScreen .memory-panel {
+    padding: 15px;
+    border: 1px solid rgba(191,105,137,0.23);
+    border-radius: 12px;
+    background: #211721;
+}
+
+#chatScreen .memory-item {
+    background: #30232f;
+    border-radius: 9px;
+    padding: 12px;
+    margin-top: 10px;
+}
+
+
+/* MOBİL UYUMLULUK */
+
+@media (max-width: 850px) {
+
+    #chatScreen {
+        padding: 0;
+    }
+
+    .chat-screen-layout {
+        grid-template-columns: 1fr;
+        min-height: 100vh;
+        border-radius: 0;
+    }
+
+    .chat-sidebar {
+        display: none;
+    }
+
+    .chat-main {
+        min-height: 100vh;
+        padding: 0 13px 12px;
+    }
+
+    .chat-topbar {
+        min-height: 78px;
+    }
+
+    #chatScreen .chat-messages {
+        padding: 18px 5px;
+    }
+
+    #chatScreen .message {
+        max-width: 88%;
+    }
+
+    #chatScreen .chat-input-area {
+        padding: 8px;
+    }
+
+    #chatScreen .chat-input-area .send-button {
+        padding: 12px 14px;
+    }
+
+}
+
+/* ==============================
+   MESAJ PROFİL FOTOĞRAFLARI
+================================ */
+
+.message-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 9px;
+    width: 100%;
+    margin-bottom: 13px;
+}
+
+.wanda-row {
+    justify-content: flex-start;
+}
+
+.user-row {
+    justify-content: flex-end;
+}
+
+.message-avatar {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 30%;
+    border: 2px solid #a9506c;
+    margin-bottom: 3px;
+}
+
+.message-row .message {
+    margin-bottom: 0;
+}
+
+.message-row .message.user {
+    margin-left: 0;
+}
+/* WANDA FOTOĞRAF GALERİSİ */
+
+.chat-photo-gallery {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.chat-gallery-title {
+    color: #cf7893;
+    font-size: 9px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.chat-gallery-grid {
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+}
+
+.chat-gallery-button {
+    width: 47px;
+    height: 47px;
+    min-width: 47px;
+    padding: 2px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background: #30212e;
+    cursor: pointer;
+    overflow: hidden;
+    transition: 0.2s ease;
+}
+
+.chat-gallery-button img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center 30%;
+    border-radius: 6px;
+}
+
+.chat-gallery-button:hover {
+    transform: translateY(-2px);
+}
+
+.chat-gallery-button.selected {
+    border-color: #d17a91;
+    box-shadow: 0 0 12px rgba(209,122,145,0.35);
+}
+
+
+/* MOBİL GALERİ */
+
+@media (max-width: 850px) {
+
+    .chat-photo-gallery {
+        gap: 10px;
+    }
+
+    .chat-gallery-title {
+        font-size: 8px;
+    }
+
+    .chat-gallery-button {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+    }
+
+}
+/* WANDA SOHBET ARKA PLANI */
+
+#chatScreen .chat-conversation {
+    background-image:
+        linear-gradient(
+            rgba(16, 11, 16, 0.91),
+            rgba(16, 11, 16, 0.94)
+        ),
+        url("/images/wanda-gallery-2.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border-radius: 13px;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ANA EKRAN -->
+
+<section id="homeScreen" class="screen">
+
+    <div class="home-shell">
+
+        <header class="home-header">
+            <div class="home-brand">
+                WANDA <span>♥</span>
+            </div>
+
+            <div class="home-header-label">
+                YOUR PERSONAL WORLD
+            </div>
+        </header>
+
+        <!-- WANDA FOTOĞRAF GALERİSİ -->
+<div class="chat-photo-gallery">
+
+    <div class="chat-gallery-title">
+        WANDA'NIN FOTOĞRAFLARI
+    </div>
+
+    <div class="chat-gallery-grid">
+
+        <button
+            type="button"
+            class="chat-gallery-button selected"
+            data-photo="/images/wanda-profile.jpg.avif"
+            onclick="selectWandaPhoto(this.dataset.photo)">
+
+            <img
+                src="/images/wanda-profile.jpg.avif"
+                alt="Wanda profil fotoğrafı"
+            >
+        </button>
+
+        <button
+            type="button"
+            class="chat-gallery-button"
+            data-photo="/images/wanda-gallery-1.jpg"
+            onclick="selectWandaPhoto(this.dataset.photo)">
+
+            <img
+                src="/images/wanda-gallery-1.jpg"
+                alt="Wanda fotoğraf 1"
+            >
+        </button>
+
+        <button
+            type="button"
+            class="chat-gallery-button"
+            data-photo="/images/wanda-gallery-2.jpg"
+            onclick="selectWandaPhoto(this.dataset.photo)">
+
+            <img
+                src="/images/wanda-gallery-2.jpg"
+                alt="Wanda fotoğraf 2"
+            >
+        </button>
+
+        <button
+            type="button"
+            class="chat-gallery-button"
+            data-photo="/images/wanda-gallery-3.jpg"
+            onclick="selectWandaPhoto(this.dataset.photo)">
+
+            <img
+                src="/images/wanda-gallery-3.jpg"
+                alt="Wanda fotoğraf 3"
+            >
+        </button>
+
+    </div>
+
+</div>
+
+        <main class="home-hero">
+
+            <div class="home-portrait-wrapper">
+
+                <img
+                    class="home-portrait"
+                    src="/images/wanda-profile.jpg.avif"
+                    alt="Wanda Maximoff"
+                >
+
+                <div class="home-portrait-overlay"></div>
+
+                <div class="home-portrait-caption">
+                    <span>WANDA MAXIMOFF</span>
+                    <small>25 · New Jersey</small>
+                </div>
+
+            </div>
+
+            <div class="home-intro">
+
+                <div class="home-eyebrow">
+                    <span></span>
+                    HER STORY STARTS HERE
+                </div>
+
+                <h1>
+                    Wanda ile<br>
+                    yeni bir <span>hikâye.</span>
+                </h1>
+
+                <p class="home-description">
+                    Bazen güzel bir arkadaşlık,
+                    bazen de zamanla gelişen özel bir bağ...
+                    Her şey ilk tanışmayla başlar.
+                </p>
+
+                <div class="home-choice-title">
+                    Bugün nasıl tanışmak istersin?
+                </div>
+
+                <div class="home-mode-grid">
+
+                    <button
+                        type="button"
+                        class="home-mode-card friend-choice"
+                        onclick="startMode('friend')">
+
+                        <div class="home-mode-icon">🤝</div>
+
+                        <div class="home-mode-info">
+                            <h2>Arkadaş</h2>
+                            <p>
+                                Yeni bir tanışma ve
+                                güzel bir arkadaşlık.
+                            </p>
+                        </div>
+
+                        <span class="home-mode-arrow">→</span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="home-mode-card lover-choice"
+                        onclick="startMode('lover')">
+
+                        <div class="home-mode-icon">♥</div>
+
+                        <div class="home-mode-info">
+                            <h2>Sevgili</h2>
+                            <p>
+                                İlk tanışmadan başlayıp
+                                gelişen romantik bir hikâye.
+                            </p>
+                        </div>
+
+                        <span class="home-mode-arrow">→</span>
+
+                    </button>
+
+                </div>
+
+                <div class="home-footer">
+                    <span>WANDA</span>
+                    <span>EVERY STORY BEGINS SOMEWHERE</span>
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</section>
+
+
+    <!-- SOHBET EKRANI -->
+
+    <section id="chatScreen" class="screen hidden">
+
+    <div class="chat-screen-layout">
+
+        <!-- SOL PROFİL ALANI -->
+        <aside class="chat-sidebar">
+
+            <button
+                class="chat-back-button"
+                onclick="returnHome()">
+                ← Ana ekrana dön
+            </button>
+
+            <div class="chat-sidebar-profile">
+
+                <img
+                    src="/images/wanda-profile.jpg.avif"
+                    alt="Wanda"
+                    class="chat-sidebar-photo"
+                >
+
+                <h2>WANDA</h2>
+
+                <p>25 · New Jersey</p>
+
+                <div class="chat-sidebar-status">
+                    <span></span>
+                    Çevrimiçi
+                </div>
+
+            </div>
+
+            <div class="chat-sidebar-description">
+                <span>YOUR PERSONAL WORLD</span>
+
+                <p>
+                    Her hikâye bir tanışmayla başlar.
+                    Bugün nasıl bir hikâye yaşayacağınız
+                    henüz belli değil.
+                </p>
+            </div>
+
+            <div class="chat-sidebar-footer">
+                WANDA ♥
+            </div>
+
+        </aside>
+
+
+        <!-- SAĞ SOHBET ALANI -->
+        <main class="chat-main">
+
+            <header class="chat-topbar">
+
+                <div class="chat-topbar-person">
+
+                    <img
+                        src="/images/wanda-profile.jpg.avif"
+                        alt="Wanda"
+                        class="chat-topbar-photo"
+                    >
+
+                    <div class="chat-topbar-info">
+
+                        <h1>WANDA</h1>
+
+                        <div class="chat-topbar-status">
+                            ● Çevrimiçi
+                        </div>
+
+                        <div class="mode-label" id="modeLabel">
+                            Arkadaş modu
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="memory-toggle"
+                    onclick="toggleMemoryPanel()">
+                    Anılar ♥
+                </button>
+
+            </header>
+
+
+            <!-- İLİŞKİ DURUMU -->
+            <div
+                id="relationshipStatus"
+                class="relationship-status hidden">
+            </div>
+
+            <button
+                id="relationshipToggle"
+                class="relationship-toggle hidden"
+                onclick="toggleRelationshipTimeline()">
+                İlişki aşamalarını göster ♥
+            </button>
+
+            <div
+                id="relationshipTimeline"
+                class="relationship-timeline hidden">
+            </div>
+
+            <div
+                id="stageProposalArea"
+                class="hidden">
+            </div>
+
+
+            <!-- HAFIZA PANELİ -->
+            <div id="memoryPanel" class="memory-panel hidden">
+
+                <div class="memory-title">
+
+                    <strong>Wanda'nın Anı Defteri ♥</strong>
+
+                    <button onclick="toggleMemoryPanel()">
+                        Kapat
+                    </button>
+
+                </div>
+
+                <div class="memory-form">
+
+                    <input
+                        type="text"
+                        id="memoryCategory"
+                        placeholder="Kategori (Örn: Hobiler)"
+                    >
+
+                    <textarea
+                        id="memoryContent"
+                        placeholder="Wanda'nın hatırlamasını istediğin bilgi..."
+                        rows="2"
+                        maxlength="500"
+                    ></textarea>
+
+                    <button onclick="saveMemory()">
+                        Anıyı Kaydet
+                    </button>
+
+                </div>
+
+                <div class="memory-tabs">
+
+                    <button
+                        type="button"
+                        id="modeMemoryTab"
+                        class="memory-tab-button"
+                        onclick="showMemoryTab('mode')">
+                        Bu modun anıları
+                    </button>
+
+                    <button
+                        type="button"
+                        id="wandaMemoryTab"
+                        class="memory-tab-button"
+                        onclick="showMemoryTab('wanda')">
+                        Wanda'nın anıları ♥
+                    </button>
+
+                </div>
+
+                <div id="modeMemoryContent">
+
+                    <div id="memoryList"></div>
+
+                </div>
+
+                <div id="wandaMemoryContent" class="hidden">
+
+                    <div id="wandaMemoryList"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MESAJLAR -->
+            <div class="chat-conversation">
+
+                <div class="messages chat-messages" id="messages"></div>
+
+                <div class="input-area chat-input-area">
+
+                    <input
+                        type="text"
+                        id="userInput"
+                        placeholder="Wanda'ya mesaj yaz..."
+                        autocomplete="off"
+                    >
+
+                    <button
+                        type="button"
+                        class="send-button"
+                        id="sendButton"
+                        onclick="sendMessage()">
+                        Gönder
+                    </button>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</section>
+
+
+    <script>
+
+        const homeScreen = document.getElementById("homeScreen");
+        const chatScreen = document.getElementById("chatScreen");
+        const messagesElement = document.getElementById("messages");
+        const inputElement = document.getElementById("userInput");
+        const sendButton = document.getElementById("sendButton");
+        const modeLabel = document.getElementById("modeLabel");
+
+        let currentMode = null;
+        let currentWandaPhoto = 
+            localStorage.getItem("wandaselectedphoto") || 
+            "/images/wanda-profile.jpg.avif";
+        let chatHistory = [];
+        let isSending = false;
+
+        // Her modun kendine ait kayıt anahtarı
+        function storageKey(mode) {
+            return "wanda_chat_history_" + mode + "_v1";
+        }
+
+        // İlk tanışma mesajları
+        function firstMessage(mode) {
+
+            if (mode === "friend") {
+                return "Merhaba! Ben Wanda. 😊 Sanırım daha önce tanışmadık. Senin adın ne?";
+            }
+
+            return "Merhaba... Ben Wanda. 😊 Sanırım daha önce karşılaşmadık. Seninle tanıştığıma memnun oldum.";
+        }
+
+       // Sohbet geçmişini önce Neon'dan yükle
+async function loadHistory(mode) {
+
+    let localHistory = [];
+
+    // Önce eski yerel sohbetleri oku
+    try {
+
+        const saved = localStorage.getItem(storageKey(mode));
+
+        if (saved) {
+
+            const parsed = JSON.parse(saved);
+
+            if (Array.isArray(parsed)) {
+
+                localHistory = parsed
+                    .filter(item =>
+                        item &&
+                        ["user", "assistant"].includes(item.role) &&
+                        typeof item.content === "string" &&
+                        item.content.length <= 4000
+                    )
+                    .slice(-200);
+            }
+        }
+
+    } catch (error) {
+
+        console.error("Yerel geçmiş okunamadı:", error);
+    }
+
+    try {
+
+        const response = await fetch(
+            `/api/chat-history?mode=${encodeURIComponent(mode)}`
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.error || "Bulut geçmişi alınamadı."
+            );
+        }
+
+        const cloudHistory = Array.isArray(data.history)
+            ? data.history.filter(item =>
+                item &&
+                ["user", "assistant"].includes(item.role) &&
+                typeof item.content === "string" &&
+                item.content.length <= 4000
+            ).slice(-200)
+            : [];
+
+        // Bulutta geçmiş varsa onu kullan
+        if (cloudHistory.length > 0) {
+
+            localStorage.setItem(
+                storageKey(mode),
+                JSON.stringify(cloudHistory)
+            );
+
+            return cloudHistory;
+        }
+
+        // Bulut boşsa eski yerel sohbetleri aktar
+        if (localHistory.length > 0) {
+
+            const saveResponse = await fetch(
+                "/api/chat-history",
+                {
+                    method: "PUT",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        mode,
+                        history: localHistory
+                    })
+                }
+            );
+
+            if (!saveResponse.ok) {
+                throw new Error("Eski sohbetler buluta aktarılamadı.");
+            }
+
+            console.log(
+                `WANDA ${mode}: Eski sohbet geçmişi Neon'a aktarıldı.`
+            );
+
+            return localHistory;
+        }
+
+        // İlk kez tanışılıyorsa başlangıç mesajını oluştur
+        const initialHistory = [{
+            role: "assistant",
+            content: firstMessage(mode)
+        }];
+
+        await fetch("/api/chat-history", {
+            method: "PUT",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                mode,
+                history: initialHistory
+            })
+        });
+
+        return initialHistory;
+
+    } catch (error) {
+
+        console.error("Bulut geçmişi yüklenemedi:", error.message);
+
+        // Buluta ulaşılamazsa yerel yedekten devam et
+        if (localHistory.length > 0) {
+            return localHistory;
+        }
+
+        return [{
+            role: "assistant",
+            content: firstMessage(mode)
+        }];
+    }
+}
+
+
+       // Sohbet geçmişini yerel ve bulut veritabanına kaydet
+async function saveHistory() {
+
+    if (!currentMode) return;
+
+    const safeHistory = chatHistory
+        .slice(-200)
+        .filter(item =>
+            item &&
+            ["user", "assistant"].includes(item.role) &&
+            typeof item.content === "string" &&
+            item.content.length <= 4000
+        );
+
+    // Önce bilgisayara yedekle
+    try {
+
+        localStorage.setItem(
+            storageKey(currentMode),
+            JSON.stringify(safeHistory)
+        );
+
+    } catch (error) {
+
+        console.error("Yerel geçmiş kaydedilemedi:", error);
+    }
+
+    // Ardından Neon'a kaydet
+    try {
+
+        const response = await fetch("/api/chat-history", {
+
+            method: "PUT",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                mode: currentMode,
+                history: safeHistory
+            })
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.error || "Bulut geçmişi kaydedilemedi."
+            );
+        }
+
+        console.log(
+            `WANDA ${currentMode}: ${data.savedMessages} mesaj buluta kaydedildi.`
+        );
+
+    } catch (error) {
+
+        console.error("Bulut geçmişi kaydedilemedi:", error.message);
+    }
+}
+
+
+        // Wanda'nın profil fotoğrafını değiştir
+function selectWandaPhoto(src) {
+
+    currentWandaPhoto = src;
+
+    localStorage.setItem("wandaselectedphoto", src);
+
+    // Profil ve sohbet başlığı fotoğrafları
+    document.querySelectorAll(
+        ".chat-sidebar-photo, .chat-topbar-photo"
+    ).forEach(image => {
+        image.src = src;
+    });
+
+    // Sohbetteki mevcut Wanda fotoğrafları
+    document.querySelectorAll(".message-avatar").forEach(image => {
+        image.src = src;
+    });
+
+    // Galeride seçilen fotoğrafı işaretle
+    document.querySelectorAll(".chat-gallery-button").forEach(button => {
+        button.classList.toggle(
+            "selected",
+            button.dataset.photo === src
+        );
+    });
+}
+
+        // Mesajları ekranda göster
+      
+function displayHistory() {
+
+    messagesElement.innerHTML = "";
+
+    chatHistory.forEach(item => {
+
+        const row = document.createElement("div");
+
+        const message = document.createElement("div");
+
+        message.textContent = item.content;
+
+        if (item.role === "user") {
+
+            // Melih'in mesajı
+            row.className = "message-row user-row";
+
+            message.className = "message user";
+
+            row.appendChild(message);
+
+        } else {
+
+            // Wanda'nın mesajı
+            row.className = "message-row wanda-row";
+
+            const avatar = document.createElement("img");
+
+            avatar.src = currentWandaPhoto;
+            avatar.alt = "Wanda";
+            avatar.className = "message-avatar";
+
+            message.className = "message wanda";
+
+            row.appendChild(avatar);
+            row.appendChild(message);
+        }
+
+        messagesElement.appendChild(row);
+
+    });
+
+    messagesElement.scrollTop =
+        messagesElement.scrollHeight;
+}
+
+        // Arkadaş veya sevgili modunu aç
+        
+async function startMode(mode) {
+
+    if (!["friend", "lover"].includes(mode)) return;
+
+    currentMode = mode;
+    chatHistory = await loadHistory(mode);
+
+    modeLabel.textContent =
+        mode === "friend"
+            ? "Arkadaş modu 🤝"
+            : "Sevgili modu ❤️";
+
+    homeScreen.classList.add("hidden");
+    chatScreen.classList.remove("hidden");
+    selectWandaPhoto(currentWandaPhoto);
+
+    await saveHistory();
+    displayHistory();
+
+    // Eski onay penceresini kapat
+    const proposalArea = document.getElementById("stageProposalArea");
+
+    proposalArea.classList.add("hidden");
+    proposalArea.replaceChildren();
+
+    // İlişki durumunu yükle
+    loadRelationshipStatus();
+
+    inputElement.focus();
+}
+
+
+        // Ana sayfaya dön
+        function returnHome() {
+
+            if (isSending) return;
+
+            saveHistory();
+
+            currentMode = null;
+            chatHistory = [];
+
+            chatScreen.classList.add("hidden");
+            homeScreen.classList.remove("hidden");
+        }
+
+        // Wanda'ya mesaj gönder
+        async function sendMessage() {
+
+            if (!currentMode || isSending) return;
+
+            const text = inputElement.value.trim();
+
+            if (!text) return;
+
+            isSending = true;
+            sendButton.disabled = true;
+
+            chatHistory.push({
+                role: "user",
+                content: text
+            });
+
+            await saveHistory();
+            displayHistory();
+
+            inputElement.value = "";
+
+            const loadingMessage = document.createElement("div");
+
+            loadingMessage.className = "message wanda";
+            loadingMessage.textContent = "Wanda yazıyor...";
+
+            messagesElement.appendChild(loadingMessage);
+
+            messagesElement.scrollTop =
+                messagesElement.scrollHeight;
+
+            try {
+
+                const response = await fetch("/api/chat", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        mode: currentMode,
+
+                        history: chatHistory.slice(-20).map(item => ({
+                            role: item.role,
+                            content: item.content.slice(0, 2000)
+                        }))
+
+                    })
+
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Bir hata oluştu.");
+                }
+
+                chatHistory.push({
+                    role: "assistant",
+                    content: data.reply
+                });
+
+                await saveHistory();
+
+                displayHistory();
+
+                // sevgili modunda ilişki seviyesini güncelle
+                 if (currentMode === "lover") {
+                      await loadRelationshipStatus();
+    }
+            } catch (error) {
+
+                console.error("Sohbet hatası:", error);
+
+                loadingMessage.className = "message error";
+
+                loadingMessage.textContent =
+                    "Şu anda cevap veremiyorum. Bağlantıyı kontrol edelim. ❤️";
+
+            } finally {
+
+                isSending = false;
+                sendButton.disabled = false;
+
+                messagesElement.scrollTop =
+                    messagesElement.scrollHeight;
+            }
+        }
+
+        // Enter ile mesaj gönder
+        inputElement.addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+                sendMessage();
+            }
+
+        });
+
+async function toggleMemoryPanel() {
+
+    const panel = document.getElementById("memoryPanel");
+
+    const isOpening = panel.classList.contains("hidden");
+
+    panel.classList.toggle("hidden");
+
+    if (isOpening) {
+
+        showMemoryTab("mode");
+
+        await Promise.all([
+            loadMemories(),
+            loadWandaMemories()
+        ]);
+    }
+}
+
+
+// Seçili modun anılarını getir
+async function loadMemories() {
+
+    const list = document.getElementById("memoryList");
+
+    list.textContent = "Anılar yükleniyor...";
+
+    try {
+
+        const response = await fetch(
+            `/api/memories?mode=${currentMode}`
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Anılar alınamadı.");
+        }
+
+        list.replaceChildren();
+
+        if (data.memories.length === 0) {
+
+            list.textContent = "Henüz kaydedilmiş anı yok.";
+
+            return;
+        }
+
+        data.memories.forEach(memory => {
+
+            const item = document.createElement("div");
+            item.className = "memory-item";
+
+            const information = document.createElement("div");
+
+            const category = document.createElement("strong");
+            category.textContent = memory.category;
+
+            const content = document.createElement("p");
+            content.textContent = memory.content;
+
+            information.append(category, content);
+
+            const deleteButton = document.createElement("button");
+
+            deleteButton.className = "memory-delete";
+            deleteButton.textContent = "Sil";
+
+            deleteButton.addEventListener("click", () => {
+                deleteSavedMemory(memory.id);
+            });
+
+            item.append(information, deleteButton);
+
+            list.appendChild(item);
+
+        });
+
+    } catch (error) {
+
+        console.error(error);
+        list.textContent = "Anılar yüklenemedi.";
+    }
+}
+
+// Hafıza sekmesini değiştir
+function showMemoryTab(tab) {
+
+    const modeContent =
+        document.getElementById("modeMemoryContent");
+
+    const wandaContent =
+        document.getElementById("wandaMemoryContent");
+
+    const modeButton =
+        document.getElementById("modeMemoryTab");
+
+    const wandaButton =
+        document.getElementById("wandaMemoryTab");
+
+    if (tab === "wanda") {
+
+        modeContent.classList.add("hidden");
+        wandaContent.classList.remove("hidden");
+
+        modeButton.classList.remove("active");
+        wandaButton.classList.add("active");
+
+    } else {
+
+        wandaContent.classList.add("hidden");
+        modeContent.classList.remove("hidden");
+
+        wandaButton.classList.remove("active");
+        modeButton.classList.add("active");
+    }
+}
+
+
+// Wanda'nın ortak anılarını yükle
+async function loadWandaMemories() {
+
+    const list =
+        document.getElementById("wandaMemoryList");
+
+    list.textContent = "Wanda'nın anıları yükleniyor...";
+
+    try {
+
+        const response = await fetch("/api/wanda-memories");
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.error || "Wanda'nın anıları alınamadı."
+            );
+        }
+
+        list.replaceChildren();
+
+        if (!data.memories || data.memories.length === 0) {
+
+            list.textContent =
+                "Henüz Wanda'nın ortak hafızasına kaydedilmiş anı yok.";
+
+            return;
+        }
+
+        data.memories.forEach(memory => {
+
+            const item = document.createElement("div");
+            item.className = "memory-item";
+
+            const information = document.createElement("div");
+
+            const category = document.createElement("strong");
+            category.textContent = memory.category;
+
+            const content = document.createElement("p");
+            content.textContent = memory.content;
+
+            const date = document.createElement("small");
+            date.textContent = memory.created_at || "";
+
+            information.append(category, content, date);
+
+            const deleteButton = document.createElement("button");
+
+            deleteButton.className = "memory-delete";
+            deleteButton.textContent = "Sil";
+
+            deleteButton.addEventListener("click", () => {
+                deleteWandaSavedMemory(memory.id);
+            });
+
+            item.append(information, deleteButton);
+
+            list.appendChild(item);
+
+        });
+
+    } catch (error) {
+
+        console.error("Wanda hafıza hatası:", error);
+
+        list.textContent =
+            "Wanda'nın anıları yüklenemedi.";
+    }
+}
+
+
+// Wanda'nın ortak hafızasından anı sil
+async function deleteWandaSavedMemory(id) {
+
+    const confirmed = confirm(
+        "Bu anıyı Wanda'nın ortak hafızasından silmek istiyor musun?"
+    );
+
+    if (!confirmed) return;
+
+    try {
+
+        const response = await fetch(
+            `/api/wanda-memories/${id}`,
+            {
+                method: "DELETE"
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.error || "Anı silinemedi."
+            );
+        }
+
+        await loadWandaMemories();
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Wanda'nın anısı silinemedi.");
+    }
+}
+
+// Yeni anı kaydet
+async function saveMemory() {
+
+    const categoryInput = document.getElementById("memoryCategory");
+    const contentInput = document.getElementById("memoryContent");
+
+    const category = categoryInput.value.trim();
+    const content = contentInput.value.trim();
+
+    if (!category || !content) {
+        alert("Lütfen kategori ve bilgi gir.");
+        return;
+    }
+
+    try {
+
+        const response = await fetch("/api/memories", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                mode: currentMode,
+                category,
+                content
+            })
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Anı kaydedilemedi.");
+        }
+
+        categoryInput.value = "";
+        contentInput.value = "";
+
+        await loadMemories();
+
+        alert("Wanda bu anıyı hafızasına kaydetti! ❤️");
+
+    } catch (error) {
+
+        console.error(error);
+        alert(error.message);
+    }
+}
+
+
+// Anı sil
+async function deleteSavedMemory(id) {
+
+    if (!confirm("Bu anıyı silmek istediğine emin misin?")) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `/api/memories/${id}?mode=${currentMode}`,
+            {
+                method: "DELETE"
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Anı silinemedi.");
+        }
+
+        await loadMemories();
+
+    } catch (error) {
+
+        console.error(error);
+        alert(error.message);
+    }
+}
+
+// İlişki aşamalarının isimleri
+const stageNames = {
+    first_meeting: "İlk tanışma",
+    getting_to_know: "Birbirini tanıma",
+    friendship: "Arkadaşlık",
+    emotional_closeness: "Duygusal yakınlaşma",
+    romantic_interest: "Romantik ilgi",
+    relationship: "Sevgililik"
+};
+
+
+// Mevcut ilişki durumunu ekranda göster
+
+async function loadRelationshipStatus() {
+
+    const statusElement =
+        document.getElementById("relationshipStatus");
+
+    const timelineElement =
+        document.getElementById("relationshipTimeline");
+
+    if (currentMode !== "lover") {
+        statusElement.classList.add("hidden");
+        timelineElement.classList.add("hidden");
+        return;
+    }
+
+    const stages = [
+        { id: "first_meeting", name: "İlk tanışma" },
+        { id: "getting_to_know", name: "Birbirini tanıma" },
+        { id: "friendship", name: "Arkadaşlık" },
+        { id: "emotional_closeness", name: "Duygusal yakınlaşma" },
+        { id: "romantic_interest", name: "Romantik ilgi" },
+        { id: "relationship", name: "Sevgililik ❤️" }
+    ];
+
+    try {
+
+        const response = await fetch("/api/relationship");
+
+        const data = await response.json();
+
+        if (!response.ok || !data.state) {
+            throw new Error("İlişki bilgisi alınamadı.");
+        }
+
+        const currentIndex = stages.findIndex(
+            stage => stage.id === data.state.stage
+        );
+
+        if (currentIndex === -1) {
+            throw new Error("Bilinmeyen ilişki aşaması.");
+        }
+
+        // Üstteki mevcut aşama göstergesi
+        statusElement.textContent =
+            "❤️ İlişki aşamanız: " +
+            stages[currentIndex].name;
+
+        statusElement.classList.remove("hidden");
+
+        // Eski ekranı temizle
+        timelineElement.replaceChildren();
+
+        const title = document.createElement("h3");
+        title.textContent = "İlişkinizin hikâyesi ❤️";
+
+        const progress = document.createElement("div");
+        progress.className = "relationship-progress";
+        progress.textContent =
+            `Aşama ${currentIndex + 1} / ${stages.length}`;
+
+        timelineElement.append(title, progress);
+
+        // Bütün aşamaları göster
+        stages.forEach((stage, index) => {
+
+            const row = document.createElement("div");
+
+            let stateClass = "upcoming";
+            let marker = "○";
+            let description = "Henüz bu aşamaya gelmediniz.";
+
+            if (index < currentIndex) {
+                stateClass = "completed";
+                marker = "✓";
+                description = "Tamamlandı";
+            }
+
+            if (index === currentIndex) {
+                stateClass = "active";
+                marker = "●";
+                description = "Şu anki aşamanız";
+            }
+
+            row.className =
+                "relationship-stage " + stateClass;
+
+            const markerElement =
+                document.createElement("div");
+
+            markerElement.className = "stage-marker";
+            markerElement.textContent = marker;
+
+            const details = document.createElement("div");
+            details.className = "stage-details";
+
+            const name = document.createElement("strong");
+            name.textContent = stage.name;
+
+            const status = document.createElement("small");
+            status.textContent = description;
+
+            details.append(name, status);
+            row.append(markerElement, details);
+
+            timelineElement.appendChild(row);
+        });
+
+        // Geçmişteki aşama değişiklikleri
+        const historySection =
+            document.createElement("div");
+
+        historySection.className = "relationship-history";
+
+        const historyTitle =
+            document.createElement("h4");
+
+        historyTitle.textContent = "İlişki geçmişi";
+
+        historySection.appendChild(historyTitle);
+
+        if (data.history && data.history.length > 0) {
+
+            data.history.forEach(entry => {
+
+                const stage = stages.find(
+                    item => item.id === entry.stage
+                );
+
+                if (!stage) return;
+
+                const record = document.createElement("p");
+
+                record.textContent =
+                    stage.name +
+                    " — " +
+                    (entry.note || "Aşama kaydedildi.");
+
+                historySection.appendChild(record);
+
+            });
+
+        }
+
+        timelineElement.appendChild(historySection);
+
+       document.getElementById("relationshipToggle")
+    .classList.remove("hidden"); 
+
+    } catch (error) {
+
+        console.error("İlişki ekranı hatası:", error);
+
+        statusElement.textContent =
+            "İlişki durumu yüklenemedi.";
+
+        statusElement.classList.remove("hidden");
+    }
+}
+
+
+
+// Wanda sevgililik aşamasını önerdiğinde göster
+function showRelationshipProposal() {
+
+    const area = document.getElementById("stageProposalArea");
+
+    area.replaceChildren();
+
+    const card = document.createElement("div");
+    card.className = "stage-proposal";
+
+    const title = document.createElement("strong");
+    title.textContent = "Bir sonraki aşama ❤️";
+
+    const description = document.createElement("p");
+    description.textContent =
+        "Wanda ile ilişkinizi sevgililik aşamasına taşımak istiyor musun?";
+
+    const actions = document.createElement("div");
+    actions.className = "stage-actions";
+
+    const acceptButton = document.createElement("button");
+    acceptButton.className = "accept-stage";
+    acceptButton.textContent = "Evet, kabul ediyorum ❤️";
+
+    acceptButton.addEventListener("click", confirmRelationship);
+
+    const declineButton = document.createElement("button");
+    declineButton.className = "decline-stage";
+    declineButton.textContent = "Henüz değil";
+
+    declineButton.addEventListener("click", () => {
+        area.classList.add("hidden");
+        area.replaceChildren();
+    });
+
+    actions.append(acceptButton, declineButton);
+    card.append(title, description, actions);
+    area.appendChild(card);
+
+    area.classList.remove("hidden");
+}
+
+
+// Kullanıcı onaylarsa sevgililiğe geç
+async function confirmRelationship() {
+
+    try {
+
+        const response = await fetch(
+            "/api/relationship/confirm",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    confirm: true
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "İlişki güncellenemedi.");
+        }
+
+        const area =
+            document.getElementById("stageProposalArea");
+
+        area.classList.add("hidden");
+        area.replaceChildren();
+
+        chatHistory.push({
+            role: "assistant",
+            content: "Bunu birlikte kabul ettik. ❤️"
+        });
+
+        await saveHistory();
+
+        displayHistory();
+// İlişki aşamasını güncelle
+if (currentMode === "lover") {
+
+    await loadRelationshipStatus();
+
+    // Wanda sevgililik önerdiyse onay ekranını göster
+    if (data.stageProposal === true) {
+        showRelationshipProposal();
+    }
+}
+loadRelationshipStatus();
+
+document.getElementById("stageProposalArea")
+    .classList.add("hidden");
+        await loadRelationshipStatus();
+
+        alert("Wanda ile ilişkiniz artık sevgililik aşamasında! ❤️");
+
+    } catch (error) {
+
+        console.error(error);
+        alert(error.message);
+    }
+}
+
+function toggleRelationshipTimeline() {
+
+    const timeline =
+        document.getElementById("relationshipTimeline");
+
+    const button =
+        document.getElementById("relationshipToggle");
+
+    const isOpening = timeline.classList.contains("hidden");
+
+    timeline.classList.toggle("hidden");
+
+    button.textContent = isOpening
+        ? "İlişki aşamalarını gizle ❤️"
+        : "İlişki aşamalarını göster ❤️";
+}
+
+// WANDA Service Worker kaydı
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", async () => {
+
+        try {
+
+            const registration =
+                await navigator.serviceWorker.register(
+                    "/service-worker.js"
+                );
+
+            console.log(
+                "WANDA çevrimdışı desteği hazır:",
+                registration.scope
+            );
+
+        } catch (error) {
+
+            console.error(
+                "WANDA Service Worker hatası:",
+                error
+            );
+
+        }
+
+    });
+
+}
+
+    </script>
+
+</body>
+</html>
